@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>غُصن | Ghosn - عالم النباتات المنزلية</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts (Tajawal) -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f4f7f4',
+                            100: '#e3ebe3',
+                            200: '#c7d7c7',
+                            500: '#3a5a40',
+                            600: '#345139',
+                            700: '#2c4330',
+                            800: '#233527',
+                            900: '#1a281e',
+                            accent: '#a3b18a',
+                            light: '#dad7cd',
+                            gold: '#d4af37'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #faf9f6; color: #233527; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-[#faf9f6] text-brand-900 flex flex-col min-h-screen">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-brand-800 text-brand-100 text-xs py-2 px-4 text-center font-medium">
+        🌿 توصيل مجاني للطلبات فوق 65 ريال | هدايا مجانية مع كل طلب هذا الأسبوع
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-[#faf9f6]/90 backdrop-blur-md border-b border-brand-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center text-white shadow-md">
+                        <i data-lucide="sprout" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold tracking-wide text-brand-800">غُصن</span>
+                        <span class="block text-[10px] text-brand-500 font-bold -mt-1 tracking-widest">GHOSN STORE</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-brand-700">
+                    <button onclick="navigateTo('home')" class="hover:text-brand-500 transition-colors">الرئيسية</button>
+                    <button onclick="navigateTo('shop')" class="hover:text-brand-500 transition-colors">متجر النباتات</button>
+                    <button onclick="navigateTo('wizard')" class="hover:text-brand-500 transition-colors flex items-center gap-1 text-brand-600 bg-brand-100/60 px-3 py-1 rounded-full border border-brand-200">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-brand-500"></i> مستشار النباتات
+                    </button>
+                    <button onclick="navigateTo('doctor')" class="hover:text-brand-500 transition-colors">طبيب غُصن</button>
+                    <button onclick="navigateTo('community')" class="hover:text-brand-500 transition-colors">المجتمع</button>
+                    <button onclick="navigateTo('about')" class="hover:text-brand-500 transition-colors">قصتنا</button>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-4">
+                    <button onclick="navigateTo('wishlist')" class="relative p-2 text-brand-700 hover:text-brand-500 transition-colors" title="المفضلة">
+                        <i data-lucide="heart" class="w-6 h-6"></i>
+                        <span id="wishlist-count" class="absolute top-1 right-1 bg-rose-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+                    </button>
+                    
+                    <button onclick="toggleCart()" class="relative p-2 bg-brand-500 text-white rounded-full p-2.5 hover:bg-brand-600 transition-all shadow-md flex items-center gap-2 px-4">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span class="text-xs font-bold hidden sm:inline">السلة</span>
+                        <span id="cart-count" class="bg-white text-brand-800 text-xs font-black w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-brand-800">
+                        <i data-lucide="menu" class="w-7 h-7"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-brand-100 px-4 py-4 space-y-3 font-semibold text-brand-800">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-right py-2 border-b border-gray-100">الرئيسية</button>
+            <button onclick="navigateTo('shop'); toggleMobileMenu()" class="block w-full text-right py-2 border-b border-gray-100">متجر النباتات</button>
+           <button onclick="navigateTo('wizard')" class="hover:text-brand-500 transition-colors flex items-center gap-1 text-brand-600 bg-brand-100/60 px-3 py-1 rounded-full border border-brand-200 cursor-pointer">
+    <span class="pointer-events-none flex items-center gap-1">
+        <i data-lucide="sparkles" class="w-4 h-4 text-brand-500"></i> مستشار النباتات
+    </span>
+</button>
+            </button>
+            <button onclick="navigateTo('doctor'); toggleMobileMenu()" class="block w-full text-right py-2 border-b border-gray-100">طبيب غُصن</button>
+            <button onclick="navigateTo('community'); toggleMobileMenu()" class="block w-full text-right py-2 border-b border-gray-100">مجتمع غُصن</button>
+            <button onclick="navigateTo('about'); toggleMobileMenu()" class="block w-full text-right py-2">قصتنا</button>
+        </div>
+    </header>
+
+    <!-- MAIN VIEW CONTAINER (Dynamic Views) -->
+    <main id="main-container" class="flex-grow">
+        <!-- Views will be dynamically injected via JS -->
+    </main>
+
+    <!-- Shopping Cart Sidebar Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity" onclick="toggleCart()"></div>
+        <div class="fixed inset-y-0 left-0 max-w-full flex">
+            <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col justify-between">
+                <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+                    <h2 class="text-xl font-bold flex items-center gap-2 text-brand-800">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-500"></i>
+                        سلة التسوق
+                    </h2>
+                    <button onclick="toggleCart()" class="p-2 text-gray-400 hover:text-gray-600">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Cart Items Container -->
+                <div id="cart-items-list" class="p-6 overflow-y-auto flex-grow space-y-4">
+                    <!-- Dynamic cart items rendered here -->
+                </div>
+
+                <!-- Cart Summary Footer -->
+                <div class="p-6 border-t border-gray-100 bg-brand-50/50 space-y-4">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-600">المجموع الفرعي:</span>
+                        <span id="cart-subtotal" class="font-bold text-lg text-brand-900">0 ر.س</span>
+                    </div>
+                    <p class="text-xs text-gray-500">الشحن والضرائب يتم حسابها عند إتمام الشراء.</p>
+                    <button onclick="navigateTo('checkout'); toggleCart();" class="w-full bg-brand-500 text-white font-bold py-3.5 px-4 rounded-xl hover:bg-brand-600 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-brand-500/20">
+                        <span>المتابعة إلى الدفع</span>
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Footer -->
+    <footer class="bg-brand-900 text-brand-100 mt-20 border-t border-brand-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-brand-500 flex items-center justify-center text-white">
+                            <i data-lucide="sprout" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-2xl font-bold">غُصن</span>
+                    </div>
+                    <p class="text-sm text-brand-200 leading-relaxed">
+                        وجهتك الأولى لجعل المساحات الداخلية ينبض فيها الحياة بالخضرة الطبيعية والنباتات المنسقة بعناية.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2 text-sm text-brand-200">
+                        <li><button onclick="navigateTo('shop')" class="hover:text-white">متجر النباتات</button></li>
+                        <li><button onclick="navigateTo('wizard')" class="hover:text-white">مستشار النباتات</button></li>
+                        <li><button onclick="navigateTo('doctor')" class="hover:text-white">طبيب غُصن للعناية</button></li>
+                        <li><button onclick="navigateTo('community')" class="hover:text-white">معرض المجتمع</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-4">خدمة العملاء</h4>
+                    <ul class="space-y-2 text-sm text-brand-200">
+                        <li><a href="#" class="hover:text-white">سياسة التوصيل والإرجاع</a></li>
+                        <li><a href="#" class="hover:text-white">ضمان سلامة الوصول (14 يوم)</a></li>
+                        <li><button onclick="navigateTo('faq')" class="hover:text-white">الأسئلة الشائعة</button></li>
+<li><a href="https://wa.me/966580672909" target="_blank" class="hover:text-white">التواصل</a></li>                    </ul>
+                </div>
+
+                <div>
+                    <div>
+    <h4 class="font-bold text-white mb-4">النشرة البريدية</h4>
+    <p class="text-xs text-brand-200 mb-3">اشترك للحصول على نصائح عناية أسبوعية وخصم 10% على أول طلب.</p>
+    <div class="flex gap-2">
+        <input type="email" id="newsletter-email" placeholder="بريدك الإلكتروني" class="bg-brand-800 border border-brand-700 text-xs px-3 py-2 rounded-lg text-white w-full focus:outline-none focus:border-brand-500">
+        <button id="newsletter-btn" onclick="subscribeNewsletter()" class="bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg text-xs font-bold transition-all duration-300 flex items-center justify-center min-w-[75px]">
+            اشترك
+        </button>
+    </div>
+</div>
+    </div>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-brand-800 mt-12 pt-8 text-center text-xs text-brand-200">
+                جميع الحقوق محفوظة © 2026 متجر غُصن للنباتات المنزلية.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Application State & Logic -->
+    <script>
+         
+        // Data Store
+        const products = [
+            {
+                id: 'monstera',
+                name: 'مونستيرا ديلسيوصا ',
+                scientificName: 'Monstera Deliciosa',
+                price: 185,
+                rating: 4.9,
+                reviewsCount: 42,
+                category: 'large',
+                image: 'https://media.zid.store/14adbcf1-1020-4294-8f09-430805dfcebe/2ec5a5fb-74bb-4e04-a129-a155d6cfd808.png',
+                description: 'تعتبر المونستيرا ديلسيوصا الأيقونة الأولى بلا منازع في عالم التصميم الداخلي الاستوائي! تتميز بأوراقها الجلدية الكبيرة ذات الفجوات والشقوق الطبيعية الفريدة التي تزداد جمالاً وتعقيداً كلما كبر النبات. تُضفي هذه النبتة هيبة وحيوية استثنائية على الصوالين، زوايا المعيشة، والمكاتب الحديثة. تتميز بقدرتها العالية على التكيف وسرعة الانتعاش والنمو مع توفير الضوء المباشر الخفيف، مما يجعلها خياراً ساحراً يمنح المكان نفحة استوائية مبهجة تجذب الأنظار فوراً..',
+                light: 'إضاءة متوسطة إلى ساطعة غير مباشرة',
+                water: 'مرة كل أسبوع عند جفاف التربة العلوية',
+                difficulty: 'سهل العناية',
+                petFriendly: false
+            },
+            {
+                id: 'ficus-lyrata',
+                name: 'شجرة التين الورقي (فيكس ليراتا)',
+                scientificName: 'Ficus Lyrata',
+                price: 290,
+                rating: 4.8,
+                reviewsCount: 28,
+                category: 'trees',
+                image: 'https://www.mshtly.com/uploads/products/%D9%86%D8%A8%D8%A7%D8%AA-%D9%81%D9%8A%D9%83%D8%B3-1.webp',
+                description: 'شجرة منزلية فاخرة ذات طابع معماري راقٍ جداً، تشتهر بأوراقها الشبه جلدية الضخمة باللون الأخضر الداكن العميق والتي تشبه في شكلها آلة الكمان الموسيقية. تُعد الفيكس ليراتا الخيار الأول والفضل لمهندسي الديكور الداخلي لإبراز الفخامة في المجالس والمساحات المفتوحة ذات الأسقف العالية. تحتاج إلى مكان ثابت يحظى بقدر جيد من الضوء الطبيعي لتزدهر وتنمو بشكلي عمودي مبهر يعكس النقاء والرفاهية في منزلك..',
+                light: 'ضوء ساطع غير مباشر',
+                water: 'كل 7-10 أيام',
+                difficulty: 'متوسط العناية',
+                petFriendly: false
+            },
+            {
+                id: 'snake-plant',
+                name: 'نبات جلد النمر (سنسفيرا)',
+                scientificName: 'Sansevieria Trifasciata',
+                price: 95,
+                rating: 5.0,
+                reviewsCount: 65,
+                category: 'small',
+                image: 'https://www.mshtly.com/uploads/products/%D8%B5%D8%A8%D8%A7%D8%B1-%D8%AC%D9%84%D8%AF-%D8%A7%D9%84%D9%86%D9%85%D8%B1-1.webp',
+                description: 'النبات الأقوى والأكثر تحملاً للظروف الصعبة في العمارة الداخلية! يتميز بأوراقه القائمة الصلبة والرمحية الشاهقة الموشاة بألوان الصفراء والخضراء التجريدية. صُنفت السنسفيرا من قبل وكالة ناسا كواحدة من أفضل النباتات الفائقة في تنقية الهواء الداخلي واحتجاز السموم، كما أنها تطلق الأكسجين في الليل بشكل مكثف مما يجعلها الرفيق المثالي لغرف النوم والمكاتب، وتتحمل الإهمال وقيلّة الري بكفاءة عالية.',
+                light: 'يتكيف مع كل ظروف الإضاءة',
+                water: 'مرة كل أسبوعين إلى 3 أسابيع',
+                difficulty: 'سهل جداً (مثالي للمبتدئين)',
+                petFriendly: false
+            },
+            {
+                id: 'pothos',
+                name: 'نبات البوتس المتسلق',
+                scientificName: 'Epipremnum Aureum',
+                price: 65,
+                rating: 4.9,
+                reviewsCount: 88,
+                category: 'hanging',
+                image: 'https://nabataty.com/store/_next/image?url=https%3A%2F%2Fnabataty.com%2Fstore%2Fwp-content%2Fuploads%2F2019%2F09%2F644136415078.jpg&w=1920&q=75',
+                description: 'نبات كلاسيكي محبوب ونشيط جداً، يُعرف بأوراقه القلبية الرقيقة الممتدة ذات الظلال الخضراء والذهبية والمتداخلة. ينال البوتس شهرة واسعة بفضل مرونته العالية؛ إذ يمكنك تركه ليتدلى بجمال وسلاسة من الأرفف المرتفعة والمراكن المعلقة، أو توجيهه ليتسلق على الجدران والدعامات الخشبية. يمنح المكان لمسة نضارة خضراء غنية ويتحمل ظروف الإضاءة المتنوعة بأقل المجهودات.',
+                light: 'إضاءة متوسطة إلى خفيفة',
+                water: 'مرة أسبوعياً',
+                difficulty: 'سهل جداً',
+                petFriendly: false
+            },
+            {
+                id: 'peace-lily',
+                name: 'زهرة السلام (زنبق السلام)',
+                scientificName: 'Spathiphyllum',
+                price: 120,
+                rating: 4.7,
+                reviewsCount: 31,
+                category: 'small',
+                image: 'https://cdn.salla.sa/WlEdEn/acaf020e-886f-4515-8305-bd8a2ee53fb5-800x1000-bYr6o1LkWEFr2C5DuJSnPu2OkQDHvfmifTXARDTO.png',
+                description: 'نبات داخلي أنيق وساحر يجمع بين التباين الخلاب للأوراق الخضراء الداكنة واللامعة مع الأزهار البيضاء الرقيقة القائمة التي ترمز للسكينة والسلام. يتميز زنبق السلام بأنه نبات "تفاعلي وصريح"؛ حيث يخبرك بوضوح وتدلٍّ خفيف عندما يحتاج إلى الماء، ليعود وينتصب ببراعة ونضارة خلال ساعات قليلة من ريه! يعطي انطباعاً مهدئاً ولطيفاً في زوايا الغرف والمكاتب.',
+                light: 'إضاءة متوسطة إلى خفيفة',
+                water: 'مرة إلى مرتين أسبوعياً',
+                difficulty: 'سهل العناية',
+                petFriendly: false
+            },
+            {
+                id: 'lucky-bamboo',
+                name: 'ساق البامبو (خيزران السلام)',
+                scientificName: 'Dracaena Sanderiana',
+                price: 85,
+                rating: 4.9,
+                reviewsCount: 54,
+                category: 'small',
+                image: 'https://media.zid.store/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://media.zid.store/6a48cfed-fe16-4e60-b980-a71ec81484c3/0c084bb3-81ce-426b-b023-41082981e3db.jpg',
+                description: 'نبات مائي جذاب ومميز يعكس الفلسفة الآسيوية للهدوء والتوازن ويُعتقد بأنه يجلب الطاقة الإيجابية والتفاؤل للمكان. يمتاز بسقانه الحلزونية الخيزرانية ذات التنسيق الهندسي الخلاب وأوراقه الرمحية اليانعة. يتميز بإمكانية زراعته ونموه في الفازات الزجاجية المائية مباشرة مع الأحجار الزخرفية بدون الحاجة للتربة، وآمن تماماً للتواجد في المنازل التي تضم حيوانات أليفة..',
+                light: 'إضاءة غير مباشرة خفيفة',
+                water: 'تغيير الماء كل 10 أيام',
+                difficulty: 'سهل جداً',
+                petFriendly: true
+            }
+        ];
+
+        let state = {
+            currentView: 'home',
+            selectedProductId: 'monstera',
+            cart: [],
+            wishlist: ['monstera'],
+            activeFilter: 'all',
+            lastOrder: null
+        };
+
+        // Navigation Controller
+        function navigateTo(view, param = null) {
+            state.currentView = view;
+            if (param && view === 'product-detail') {
+                state.selectedProductId = param;
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            render();
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Shopping Actions
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = state.cart.find(item => item.product.id === productId);
+            if (existing) {
+                existing.quantity++;
+            } else {
+                state.cart.push({ product, quantity: 1 });
+            }
+            updateCartUI();
+            toggleCart();
+        }
+
+        function updateQuantity(productId, delta) {
+            const item = state.cart.find(item => item.product.id === productId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    state.cart = state.cart.filter(i => i.product.id !== productId);
+                }
+            }
+            updateCartUI();
+        }
+
+        function toggleWishlist(productId) {
+            if (state.wishlist.includes(productId)) {
+                state.wishlist = state.wishlist.filter(id => id !== productId);
+            } else {
+                state.wishlist.push(productId);
+            }
+            render();
+        }
+
+        function updateCartUI() {
+            const count = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').innerText = count;
+
+            const wishlistCount = document.getElementById('wishlist-count');
+            if (state.wishlist.length > 0) {
+                wishlistCount.innerText = state.wishlist.length;
+                wishlistCount.classList.remove('hidden');
+            } else {
+                wishlistCount.classList.add('hidden');
+            }
+
+            const cartList = document.getElementById('cart-items-list');
+            const subtotalEl = document.getElementById('cart-subtotal');
+
+            if (state.cart.length === 0) {
+                cartList.innerHTML = `
+                    <div class="text-center py-12 text-gray-400">
+                        <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-3 opacity-30"></i>
+                        <p class="font-medium">سلة التسوق فارغة حالياً</p>
+                    </div>
+                `;
+                subtotalEl.innerText = '0 ر.س';
+            } else {
+                let subtotal = 0;
+                cartList.innerHTML = state.cart.map(item => {
+                    subtotal += item.product.price * item.quantity;
+                    return `
+                        <div class="flex gap-4 items-center border-b border-gray-100 pb-4">
+                            <img src="${item.product.image}" class="w-16 h-16 rounded-lg object-cover">
+                            <div class="flex-grow">
+                                <h4 class="font-bold text-sm text-brand-900">${item.product.name}</h4>
+                                <span class="text-xs text-brand-500 font-bold">${item.product.price} ر.س</span>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <button onclick="updateQuantity('${item.product.id}', -1)" class="w-6 h-6 border rounded flex items-center justify-center text-xs font-bold hover:bg-gray-100">-</button>
+                                    <span class="text-xs font-bold px-1">${item.quantity}</span>
+                                    <button onclick="updateQuantity('${item.product.id}', 1)" class="w-6 h-6 border rounded flex items-center justify-center text-xs font-bold hover:bg-gray-100">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                subtotalEl.innerText = `${subtotal} ر.س`;
+            }
+            lucide.createIcons();
+        }
+
+        // Render Routing Engine
+        function render() {
+const container = document.getElementById('main-container');
+            container.className = "fade-in";
+
+            switch (state.currentView) {
+                case 'home':
+                    container.innerHTML = renderHome();
+                    break;
+                case 'shop':
+                    container.innerHTML = renderShop();
+                    break;
+                case 'product-detail':
+                    container.innerHTML = renderProductDetail();
+                    break;
+                case 'checkout':
+                    container.innerHTML = renderCheckout();
+                    break;
+                case 'tracking':
+                    container.innerHTML = renderTracking();
+                    break;
+                case 'wizard':
+                    container.innerHTML = renderWizard();
+                    break;
+                case 'doctor':
+                    container.innerHTML = renderDoctor();
+                    break;
+                case 'community':
+                    container.innerHTML = renderCommunity();
+                    break;
+                case 'wishlist':
+                    container.innerHTML = renderWishlist();
+                    break;
+                case 'about':
+                    container.innerHTML = renderAbout();
+                    break;
+                default:
+                    container.innerHTML = renderHome();
+                case 'faq':
+                container.innerHTML = renderFAQ();
+                    break;
+            }
+            lucide.createIcons();
+            updateCartUI();
+            
+        }
+
+        // 1. Home View
+        function renderHome() {
+            return `
+                <!-- Hero Section -->
+                <section class="relative bg-gradient-to-b from-brand-100/50 to-transparent py-16 lg:py-24 overflow-hidden">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                            <div class="space-y-6 text-center lg:text-right">
+                                <span class="inline-flex items-center gap-2 px-3 py-1 bg-brand-500/10 text-brand-600 rounded-full text-xs font-bold">
+                                    <i data-lucide="leaf" class="w-3.5 h-3.5"></i> متجر متخصص بالنباتات الداخلية
+                                </span>
+                                <h1 class="text-4xl sm:text-5xl font-extrabold text-brand-600 leading-tight">
+                                    غُصن.. روح تُزهر في بيتك 
+                                </h1>
+                                <p class="text-gray-600 text-base sm:text-lg leading-relaxed max-w-xl">
+                                    نختصر عليك رحلة البحث عن النباتات المنزلية المناسبة و نختار لك افضل النباتات ونوصلها حتى باب منزلك مع دليل العناية لكل نبته.
+                                </p>
+                                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+                                    <button onclick="navigateTo('shop')" class="bg-brand-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-brand-600 transition-all shadow-lg shadow-brand-500/20 flex items-center justify-center gap-2">
+                                        تصفح تشكيلة النباتات
+                                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                                    </button>
+                                    <button onclick="navigateTo('wizard')" class="bg-white border border-brand-200 text-brand-800 px-6 py-4 rounded-xl font-bold hover:bg-brand-50 transition-colors flex items-center justify-center gap-2">
+                                        <i data-lucide="sparkles" class="w-5 h-5 text-brand-500"></i>
+                                        ساعدني في الاختيار
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <div class="relative mx-auto max-w-md lg:max-w-none">
+                                    <img src="https://i.pinimg.com/736x/ac/d7/c3/acd7c3ea0fac0d5bfec3113dfff3cf8b.jpg" alt="Plant Hero" class="rounded-3xl shadow-2xl object-cover h-[480px] w-full">
+                                    <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-4 border border-brand-100 hidden sm:flex">
+                                        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center">
+                                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="font-bold text-sm">ضمان سلامة الوصول</h5>
+                                            <p class="text-xs text-gray-500">تبديل مجاني خلال 14 يوم</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Value Props -->
+                <section class="py-12 border-y border-brand-100 bg-white">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                            <div class="space-y-2">
+                                <div class="w-10 h-10 bg-brand-50 rounded-full flex items-center justify-center text-brand-500 mx-auto">
+                                    <i data-lucide="truck" class="w-5 h-5"></i>
+                                </div>
+                                <h4 class="font-bold text-sm">شحن آمن وسريع</h4>
+                                <p class="text-xs text-gray-500">تغليف مخصص لحماية النبات</p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="w-10 h-10 bg-brand-50 rounded-full flex items-center justify-center text-brand-500 mx-auto">
+                                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                                </div>
+                                <h4 class="font-bold text-sm">بطاقات عناية تفصيلية</h4>
+                                <p class="text-xs text-gray-500">مع كل نبات تعليمات واضحة</p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="w-10 h-10 bg-brand-50 rounded-full flex items-center justify-center text-brand-500 mx-auto">
+                                    <i data-lucide="headphones" class="w-5 h-5"></i>
+                                </div>
+                                <h4 class="font-bold text-sm">استشارات مجانية</h4>
+                                <p class="text-xs text-gray-500">فريقنا معك للإجابة فوراً</p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="w-10 h-10 bg-brand-50 rounded-full flex items-center justify-center text-brand-500 mx-auto">
+                                    <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                                </div>
+                                <h4 class="font-bold text-sm">نباتات صحية 100%</h4>
+                                <p class="text-xs text-gray-500">مناتقاة من أفضل المشاتل</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Best Sellers Grid -->
+                <section class="py-16">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <h2 class="text-2xl font-black text-brand-900">المنتجات الأكثر مبيعاً</h2>
+                                <p class="text-xs text-gray-500 mt-1">اختيارات محبي الخضرة المنزلية الأكثر طلباً هذا الشهر</p>
+                            </div>
+                            <button onclick="navigateTo('shop')" class="text-brand-500 text-sm font-bold flex items-center gap-1 hover:underline">
+                                عرض الكل <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                            ${products.slice(0, 3).map(p => renderProductCard(p)).join('')}
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        // Product Card Partial
+        function renderProductCard(product) {
+            const isWishlisted = state.wishlist.includes(product.id);
+            return `
+                <div class="bg-white rounded-2xl border border-brand-100 overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col justify-between">
+                    <div class="relative overflow-hidden cursor-pointer" onclick="navigateTo('product-detail', '${product.id}')">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="event.stopPropagation(); toggleWishlist('${product.id}')" class="absolute top-3 left-3 bg-white/80 backdrop-blur-md p-2 rounded-full text-gray-600 hover:text-rose-500 transition-colors">
+                            <i data-lucide="heart" class="w-5 h-5 ${isWishlisted ? 'fill-rose-500 text-rose-500' : ''}"></i>
+                        </button>
+                        <span class="absolute bottom-3 right-3 bg-brand-900/80 text-white text-[10px] px-2.5 py-1 rounded-full backdrop-blur-sm">
+                            ${product.difficulty}
+                        </span>
+                    </div>
+
+                    <div class="p-5 space-y-3 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs text-gray-400 mb-1">
+                                <span>${product.scientificName}</span>
+                                <span class="flex items-center gap-1 text-amber-500 font-bold">
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-500"></i> ${product.rating}
+                                </span>
+                            </div>
+                            <h3 onclick="navigateTo('product-detail', '${product.id}')" class="font-bold text-brand-900 text-base cursor-pointer hover:text-brand-500 transition-colors">
+                                ${product.name}
+                            </h3>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-3 border-t border-gray-100 mt-2">
+                            <div>
+                                <span class="text-xs text-gray-400 block">السعر</span>
+                                <span class="text-lg font-black text-brand-800">${product.price} ر.س</span>
+                            </div>
+                            <button onclick="addToCart('${product.id}')" class="bg-brand-500 hover:bg-brand-600 text-white p-2.5 rounded-xl transition-colors shadow-md shadow-brand-500/20" title="إضافة للسلة">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 2. Shop View
+        function renderShop() {
+            let filtered = products;
+            if (state.activeFilter !== 'all') {
+                filtered = products.filter(p => p.category === state.activeFilter);
+            }
+
+            return `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+                    <div>
+                        <h1 class="text-3xl font-black text-brand-900">متجر النباتات والأشجار</h1>
+                        <p class="text-sm text-gray-500 mt-1">تصفح تشكيلتنا المنسقة بعناية من النباتات المنزلية الداخلية</p>
+                    </div>
+
+                    <!-- Category Filters -->
+                    <div class="flex gap-2 overflow-x-auto pb-2 hide-scrollbar">
+                        <button onclick="state.activeFilter='all'; render();" class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${state.activeFilter === 'all' ? 'bg-brand-500 text-white' : 'bg-white border text-gray-600'}">الكل (${products.length})</button>
+                        <button onclick="state.activeFilter='large'; render();" class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${state.activeFilter === 'large' ? 'bg-brand-500 text-white' : 'bg-white border text-gray-600'}">نباتات كبيرة</button>
+                        <button onclick="state.activeFilter='small'; render();" class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${state.activeFilter === 'small' ? 'bg-brand-500 text-white' : 'bg-white border text-gray-600'}">نباتات صغيرة وطاولات</button>
+                        <button onclick="state.activeFilter='trees'; render();" class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${state.activeFilter === 'trees' ? 'bg-brand-500 text-white' : 'bg-white border text-gray-600'}">أشجار داخلية</button>
+                        <button onclick="state.activeFilter='hanging'; render();" class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${state.activeFilter === 'hanging' ? 'bg-brand-500 text-white' : 'bg-white border text-gray-600'}">نباتات متسلقة ومعلقة</button>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        ${filtered.map(p => renderProductCard(p)).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 3. Product Detail Page with Plant Care Guide
+        function renderProductDetail() {
+            const product = products.find(p => p.id === state.selectedProductId) || products[0];
+            return `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+                    <button onclick="navigateTo('shop')" class="text-xs font-bold text-brand-600 flex items-center gap-1 hover:underline">
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i> العودة للمتجر
+                    </button>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <!-- Product Image -->
+                        <div>
+                            <img src="${product.image}" class="w-full h-[500px] object-cover rounded-3xl shadow-lg border border-brand-100">
+                        </div>
+
+                        <!-- Product info -->
+                        <div class="space-y-6">
+                            <div>
+                                <span class="text-xs text-brand-500 font-bold tracking-wider">${product.scientificName}</span>
+                                <h1 class="text-3xl font-extrabold text-brand-900 mt-1">${product.name}</h1>
+                                <div class="flex items-center gap-2 mt-2 text-sm">
+                                    <div class="flex text-amber-500">
+                                        <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                                    </div>
+                                    <span class="font-bold">${product.rating}</span>
+                                    <span class="text-gray-400">(${product.reviewsCount} تقييم)</span>
+                                </div>
+                            </div>
+
+                            <div class="text-3xl font-black text-brand-800">
+                                ${product.price} <span class="text-sm font-normal text-gray-500">ر.س شامل الضريبة</span>
+                            </div>
+
+                            <p class="text-gray-600 leading-relaxed text-sm">
+                                ${product.description}
+                            </p>
+
+                            <!-- Care Quick Cards -->
+                            <div class="grid grid-cols-2 gap-3 bg-brand-50 p-4 rounded-2xl border border-brand-100">
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="sun" class="w-5 h-5 text-amber-500 mt-0.5"></i>
+                                    <div>
+                                        <h5 class="font-bold text-xs">الضوء</h5>
+                                        <p class="text-[11px] text-gray-600">${product.light}</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="droplet" class="w-5 h-5 text-blue-500 mt-0.5"></i>
+                                    <div>
+                                        <h5 class="font-bold text-xs">الري</h5>
+                                        <p class="text-[11px] text-gray-600">${product.water}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4 pt-4">
+                                <button onclick="addToCart('${product.id}')" class="flex-grow bg-brand-500 hover:bg-brand-600 text-white font-bold py-4 rounded-xl shadow-lg shadow-brand-500/20 flex items-center justify-center gap-2">
+                                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                                    إضافة إلى السلة
+                                </button>
+                                <button onclick="toggleWishlist('${product.id}')" class="p-4 border border-gray-200 rounded-xl hover:bg-gray-50">
+                                    <i data-lucide="heart" class="w-6 h-6 ${state.wishlist.includes(product.id) ? 'fill-rose-500 text-rose-500' : ''}"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 4. Checkout View
+        function renderCheckout() {
+            const subtotal = state.cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+            return `
+                <div class="max-w-4xl mx-auto px-4 py-12 space-y-8">
+                    <h1 class="text-2xl font-black text-brand-900 border-b pb-4">إتمام الطلب والشحن</h1>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="md:col-span-2 space-y-6">
+                            <!-- Form -->
+                            <div class="bg-white p-6 rounded-2xl border space-y-4 shadow-sm">
+                                <h3 class="font-bold text-sm text-brand-800">بيانات التوصيل</h3>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <input type="text" placeholder="الاسم الأول" class="border p-2.5 rounded-lg text-xs w-full">
+                                    <input type="text" placeholder="اسم العائلة" class="border p-2.5 rounded-lg text-xs w-full">
+                                </div>
+                                <input type="text" placeholder="المدينة " class="border p-2.5 rounded-lg text-xs w-full">
+                                <input type="tel" placeholder="رقم الجوال (05xxxxxxxx)" class="border p-2.5 rounded-lg text-xs w-full">
+                            </div>
+
+                            <div class="bg-white p-6 rounded-2xl border space-y-4 shadow-sm">
+                                <h3 class="font-bold text-sm text-brand-800">طريقة الدفع</h3>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-3 border p-3 rounded-xl cursor-pointer">
+                                        <input type="radio" name="payment" checked>
+                                        <span class="text-xs font-bold">بطاقة مدى / ائتمانية</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 border p-3 rounded-xl cursor-pointer">
+                                        <input type="radio" name="payment">
+                                        <span class="text-xs font-bold">Apple Pay</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Order Summary -->
+                        <div class="bg-brand-50 p-6 rounded-2xl border border-brand-100 h-fit space-y-4">
+                            <h3 class="font-bold text-sm text-brand-800">ملخص الطلب</h3>
+                            <div class="text-xs space-y-2 border-b pb-4">
+                                <div class="flex justify-between"><span>المجموع:</span><span>${subtotal} ر.س</span></div>
+                                <div class="flex justify-between"><span>الشحن:</span><span class="text-emerald-600 font-bold">مجاني</span></div>
+                            </div>
+                            <div class="flex justify-between font-black text-sm">
+                                <span>الإجمالي:</span>
+                                <span>${subtotal} ر.س</span>
+                            </div>
+                            <button onclick="state.lastOrder={id: 'GHS-'+Math.floor(10000+Math.random()*90000)}; navigateTo('tracking');" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3.5 rounded-xl shadow-md text-xs">
+                                تأكيد الطلب والدفع
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 5. Order Tracking Page
+        // 5. Order Tracking Page
+function renderTracking() {
+    const orderId = (state.lastOrder && state.lastOrder.id) ? state.lastOrder.id : 'GHS-84920';
+    return `
+        <div class="max-w-2xl mx-auto px-4 py-16 text-center space-y-8">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-sm">
+                <i data-lucide="check-circle" class="w-10 h-10"></i>
+            </div>
+            <div>
+                <h1 class="text-2xl font-black text-brand-900">تم استلام طلبك بنجاح! 🎉</h1>
+                <p class="text-xs text-gray-500 mt-1">رقم الطلب المرجعي: <span class="font-bold text-brand-800">${orderId}</span></p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="bg-white p-6 rounded-2xl border shadow-sm text-right space-y-6 border-brand-100">
+                <h4 class="font-bold text-xs text-gray-400 border-b pb-2">حالة الشحنة الفورية</h4>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3 text-emerald-600 font-bold text-xs">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        <span>تم تأكيد الدفع واستلام الطلب</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-brand-600 font-bold text-xs">
+                        <i data-lucide="package" class="w-5 h-5"></i>
+                        <span>جاري تجهيز وتغليف النبات بعناية</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-gray-400 text-xs">
+                        <i data-lucide="truck" class="w-5 h-5"></i>
+                        <span>جاري التسليم لمندوب التوصيل</span>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="navigateTo('home')" class="bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold px-8 py-3.5 rounded-xl transition-colors shadow-md">
+                العودة للرئيسية
+            </button>
+        </div>
+    `;
+}
+// 4. Checkout View (شامل ومربوط بصفحة التتبع)
+function renderCheckout() {
+    const subtotal = state.cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+    return `
+        <div class="max-w-4xl mx-auto px-4 py-12 space-y-8">
+            <h1 class="text-2xl font-black text-brand-900 border-b pb-4">إتمام الطلب والشحن</h1>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="md:col-span-2 space-y-6">
+                    <!-- Form -->
+                    <div class="bg-white p-6 rounded-2xl border space-y-4 shadow-sm border-brand-100">
+                        <h3 class="font-bold text-sm text-brand-800">بيانات التوصيل</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <input type="text" placeholder="الاسم الأول" class="border p-2.5 rounded-lg text-xs w-full bg-gray-50">
+                            <input type="text" placeholder="اسم العائلة" class="border p-2.5 rounded-lg text-xs w-full bg-gray-50">
+                        </div>
+                        
+                        <!-- قائمة المدن والمحافظات السعودية -->
+                        <select class="border p-2.5 rounded-lg text-xs w-full bg-gray-50 text-brand-900 font-medium">
+                            <option value="" disabled selected>اختر المدينة أو المحافظة</option>
+                            <option value="riyadh">الرياض</option>
+                            <option value="jeddah">جدة</option>
+                            <option value="mecca">مكة المكرمة</option>
+                            <option value="medina">المدينة المنورة</option>
+                            <option value="dammam">الدمام</option>
+                            <option value="khobar">الخبر</option>
+                            <option value="dhahran">الظهران</option>
+                            <option value="taif">الطائف</option>
+                            <option value="tabuk">تبوك</option>
+                            <option value="abha">أبها</option>
+                            <option value="khamis">خميس مشيط</option>
+                            <option value="buraidah">بريدة</option>
+                            <option value="unaizah">عنيزة</option>
+                            <option value="hail">حائل</option>
+                            <option value="jazan">جازان</option>
+                            <option value="najran">نجران</option>
+                            <option value="al-jouf">الجوف</option>
+                            <option value="hafr-al-batin">حفر الباطن</option>
+                            <option value="jubail">الجبيل</option>
+                            <option value="yanbu">ينبع</option>
+                            <option value="al-ahsa">الأحساء</option>
+                        </select>
+
+                        <input type="tel" placeholder="رقم الجوال (05xxxxxxxx)" class="border p-2.5 rounded-lg text-xs w-full bg-gray-50">
+                    </div>
+
+                    <!-- Payment Section -->
+                    <div class="bg-white p-6 rounded-2xl border space-y-4 shadow-sm border-brand-100">
+                        <h3 class="font-bold text-sm text-brand-800">طريقة الدفع</h3>
+                        <div class="space-y-3">
+                            <!-- Card Option -->
+                            <label class="flex items-center justify-between border p-3.5 rounded-xl cursor-pointer hover:bg-gray-50 border-brand-200">
+                                <div class="flex items-center gap-3">
+                                    <input type="radio" name="payment" value="card" checked onchange="togglePaymentForm('card')">
+                                    <span class="text-xs font-bold text-brand-900">بطاقة مدى / ائتمانية</span>
+                                </div>
+                                <div class="flex items-center gap-1.5 opacity-80">
+                                    <span class="text-[10px] font-black bg-emerald-600 text-white px-1.5 py-0.5 rounded">مدى</span>
+                                    <span class="text-[10px] font-black bg-blue-600 text-white px-1.5 py-0.5 rounded">VISA</span>
+                                    <span class="text-[10px] font-black bg-orange-500 text-white px-1.5 py-0.5 rounded">MC</span>
+                                </div>
+                            </label>
+
+                            <!-- Credit Card Form -->
+                            <div id="card-form" class="space-y-3 p-4 bg-brand-50/40 rounded-xl border border-brand-100">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-gray-600 mb-1">الاسم على البطاقة</label>
+                                    <input type="text" placeholder="MOHAMMED AL-AHMADI" class="border p-2.5 rounded-lg text-xs w-full bg-white uppercase">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-gray-600 mb-1">رقم البطاقة</label>
+                                    <input type="text" placeholder="4000 0000 0000 0000" maxlength="19" class="border p-2.5 rounded-lg text-xs w-full bg-white text-left font-mono">
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-gray-600 mb-1">تاريخ الانتهاء</label>
+                                        <input type="text" placeholder="MM/YY" maxlength="5" class="border p-2.5 rounded-lg text-xs w-full bg-white text-center font-mono">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-gray-600 mb-1">رمز الأمان (CVC)</label>
+                                        <input type="password" placeholder="123" maxlength="4" class="border p-2.5 rounded-lg text-xs w-full bg-white text-center font-mono">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Apple Pay Option -->
+                            <label class="flex items-center justify-between border p-3.5 rounded-xl cursor-pointer hover:bg-gray-50 border-brand-200">
+                                <div class="flex items-center gap-3">
+                                    <input type="radio" name="payment" value="applepay" onchange="togglePaymentForm('applepay')">
+                                    <span class="text-xs font-bold text-brand-900">Apple Pay</span>
+                                </div>
+                                <div class="bg-black text-white text-[10px] font-bold px-2.5 py-1 rounded-md flex items-center gap-1">
+                                    <span></span> Pay
+                                </div>
+                            </label>
+
+                            <!-- Apple Pay Button Box -->
+                            <div id="applepay-form" style="display: none;" class="p-4 bg-gray-50 rounded-xl border border-gray-200 text-center space-y-2">
+                                <p class="text-xs text-gray-500">جاهز للدفع السريع باستخدام Apple Pay</p>
+                                <button onclick="confirmOrderAction()" class="w-full bg-black text-white font-bold py-3 rounded-xl hover:bg-gray-800 transition-colors flex items-center justify-center gap-1 text-sm cursor-pointer">
+                                    <span>ادفع بـ </span>Pay
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="bg-brand-50 p-6 rounded-2xl border border-brand-100 h-fit space-y-4">
+                    <h3 class="font-bold text-sm text-brand-800">ملخص الطلب</h3>
+                    <div class="text-xs space-y-2 border-b pb-4">
+                        <div class="flex justify-between"><span>المجموع:</span><span>${subtotal} ر.س</span></div>
+                        <div class="flex justify-between"><span>الشحن:</span><span class="text-emerald-600 font-bold">مجاني</span></div>
+                    </div>
+                    <div class="flex justify-between font-black text-sm">
+                        <span>الإجمالي:</span>
+                        <span>${subtotal} ر.س</span>
+                    </div>
+                    <button onclick="confirmOrderAction()" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3.5 rounded-xl shadow-md text-xs transition-colors cursor-pointer">
+                        تأكيد الطلب والدفع
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+        // 7. Plant Doctor View
+        function renderDoctor() {
+            return `
+                <div class="max-w-3xl mx-auto px-4 py-12 space-y-8">
+                    <div class="text-center space-y-2">
+                        <h1 class="text-3xl font-black text-brand-900">طبيب غُصن 🪴</h1>
+                        <p class="text-xs text-gray-500">تشخيص أسباب مشاكل أوراق النبات وحلولها المعتمدة</p>
+                        
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-5 rounded-2xl border space-y-2 shadow-sm">
+                            <h3 class="font-bold text-amber-600 text-sm flex items-center gap-2">
+                                <i data-lucide="alert-circle" class="w-4 h-4"></i> اصفرار الأوراق
+                            </h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">في الغالب بسبب كثرة الري واحتباس الماء في قاع المركن. افحص رطوبة التربة قبل الري مجدداً.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border space-y-2 shadow-sm">
+                            <h3 class="font-bold text-amber-600 text-sm flex items-center gap-2">
+                                <i data-lucide="alert-circle" class="w-4 h-4"></i> احتراق الأطراف
+                            </h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">غالباً بسبب جفاف الهواء أو التعرض لشمس مباشرة حارقة. جرب رش الأوراق بالرذاذ.</p>
+
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border space-y-2 shadow-sm">
+                            <h3 class="font-bold text-amber-600 text-sm flex items-center gap-2">
+                                <i data-lucide="alert-circle" class="w-4 h-4"></i> تساقط الأوراق المفاجئ 
+                            </h3>
+                            <p class="text-xs text-gray-600 leading-relaxed"> تغير مكان النبتة أو التعرض لتيارات هوائية باردة  ثبت النبتة في مكان دافئ بعيداً عن التكييف المباشر.</p>
+
+                    </div>
+                   <div class="bg-white p-5 rounded-2xl border space-y-2 shadow-sm">
+                            <h3 class="font-bold text-amber-600 text-sm flex items-center gap-2">
+                                <i data-lucide="alert-circle" class="w-4 h-4"></i> ذبول وانحناء الساق
+                            </h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">العطش الشديد وجفاف التربة بالكامل قم بغمر حوض النبتة بالماء لمدة 15 دقيقة ثم صفّه.</p>
+                </div>
+            `;
+        }
+
+        // 8. Wishlist View
+        function renderWishlist() {
+            const items = products.filter(p => state.wishlist.includes(p.id));
+            return `
+                <div class="max-w-7xl mx-auto px-4 py-10 space-y-6">
+                    <h1 class="text-2xl font-black text-brand-900">قائمة المفضلة</h1>
+                    ${items.length === 0 ? '<p class="text-xs text-gray-400">لا توجد منتجات في المفضلة بعد.</p>' : ''}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        ${items.map(p => renderProductCard(p)).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 9. Community View
+        function renderCommunity() {
+            return `
+                <div class="max-w-5xl mx-auto px-4 py-12 space-y-8 text-center">
+                    <h1 class="text-3xl font-black text-brand-900">مجتمع غُصن 📸</h1>
+                    <p class="text-xs text-gray-500">صور حقيقية لنباتاتنا في منازل عملائنا الرائعين</p>
+
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <img src="https://i.pinimg.com/736x/de/9a/3a/de9a3a883eddf6f6b843ec0bc4657dae.jpg" class="rounded-2xl h-64 w-full object-cover shadow-sm">
+                        <img src="https://i.pinimg.com/736x/ee/13/11/ee1311556175431fbb37cebc117bd599.jpg"class="rounded-2xl h-64 w-full object-cover shadow-sm">
+                        <img src="https://i.pinimg.com/736x/3c/c8/9d/3cc89d32c41d245b8ac3edd0117eaade.jpg"class="rounded-2xl h-64 w-full object-cover shadow-sm">
+                        <img src="https://i.pinimg.com/736x/09/3f/ec/093fec9f03c3b6a6b191f6b112be5851.jpg"class="rounded-2xl h-64 w-full object-cover shadow-sm">
+                          <img src="https://i.pinimg.com/736x/1e/22/39/1e2239ecaa69fe5d709e1bed179f8607.jpg"class="rounded-2xl h-64 w-full object-cover shadow-sm">
+                          <img src="https://i.pinimg.com/736x/4d/7f/ec/4d7fec3cbbd0be7b94d114892f490f44.jpg"class="rounded-2xl h-64 w-full object-cover shadow-sm">
+                          <img src="https://i.pinimg.com/736x/52/2c/89/522c89dd85450950d3d2661fdfe29a5a.jpg"class="rounded-2xl h-64 w-full object-cover shadow-sm">
+                          <img src="https://i.pinimg.com/736x/d2/ad/ae/d2adae1365c790f3a13cf698ade314f7.jpg"class="rounded-2xl h-64 w-full object-cover shadow-sm">
+                          <img src="https://i.pinimg.com/736x/f7/0e/41/f70e41dda5c6f09cb4574a8fb1e9ff6c.jpg"class="rounded-2xl h-64 w-full object-cover shadow-sm">
+
+                    </div>
+                </div>
+            `;
+        }
+
+        // 10. About View
+        function renderAbout() {
+            return `
+                <div class="max-w-3xl mx-auto px-4 py-12 space-y-6 leading-relaxed">
+                    <h1 class="text-3xl font-black text-brand-900">عن متجر غُصن</h1>
+                    <p class="text-sm text-gray-600">
+                        تأسس "غُصن" لشغفنا الكبير بإعادة الطبيعة والهدوء داخل البيوت والمساحات الحديثة. نؤمن بأن وجود النبات الطبيعي في مكانك يغير جودة حياتك ويمنح المكان روحاً وأناقة لا مثيل لها.
+                    </p>
+                </div>
+            `;
+        }
+
+        // Initial App Boot
+        window.onload = function() {
+            render();
+        };
+function subscribeNewsletter() {
+    const emailInput = document.getElementById('newsletter-email');
+    const btn = document.getElementById('newsletter-btn');
+
+    if (emailInput && emailInput.value.trim() !== '') {
+        // تغيير محتوى الزر إلى صح أبيض مع الحفاظ على نفس اللون الداكن للمربع
+        btn.innerHTML = '<i data-lucide="check" class="w-5 h-5 text-white"></i>';
+        emailInput.value = ''; // تفريغ الخانة بعد الاشتراك
+
+        // إعادة تشغيل الأيقونات
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    } else {
+        alert('لطفاً أدخل بريدك الإلكتروني أولاً');
+    }
+}
+function processWizard() {
+    const light = document.getElementById('wizard-light').value;
+    const water = document.getElementById('wizard-water').value;
+
+    let selectedId = 'snake-plant'; // الافتراضي للنباتات الصبورة
+
+    if (water === 'rarely') {
+        selectedId = 'snake-plant'; // جلد النمر للمشغولين والذين ينسون الري
+    } else if (light === 'bright') {
+        selectedId = 'ficus-lyrata'; // شجرة التين للإضاءة الساطعة
+    } else if (light === 'medium' && water === 'weekly') {
+        selectedId = 'monstera'; // المونستيرا للإضاءة المتوسطة والري الأسبوعي
+    } else {
+        selectedId = 'pothos'; // البوتس للمساحات الأخرى
+    }
+
+    navigateTo('product-detail', selectedId);
+}
+// 11. FAQ View (Fixed Version)
+// 11. FAQ View (سلس وتفاعلي عند الضغط)
+function renderFAQ() {
+    const faqs = [
+        {
+            q: "كيف أعرف إن النباتات آمنة لحيواناتي الأليفة (القطط والكلاب)؟",
+            a: "نوفر في متجرنا تصنيفاً خاصاً للنباتات الآمنة تماماً على الحيوانات الأليفة مثل بامبو الحظ. كما نوضح في بطاقة كل منتج ما إذا كان النبات أمناً أو يجب وضعه بعيداً عن متناول القطط والكلاب."
+        },
+        {
+            q: "ماذا لو وصلتني النبتة متضررة أو ذابلة بسبب التوصيل؟",
+            a: "نقدم ضمان سلامة الوصول لمدة 14 يوماً! جميع شحناتنا تُغلف بتغليف حراري وممتص للصدمات مخصص للنباتات. وإذا وصلتك النبتة بحالة غير ممتازة، نوفر لك استبدالاً مجانياً فوراً."
+        },
+        {
+            q: "أنا مبتدئ تماماً وليس لدي خبرة، كيف أعتني بالنباتات؟",
+            a: "مع كل نبات نرسل بطاقة عناية تفصيلية ومبسطة تشرح لك مواعيد الري ونسبة الإضاءة المطلوبة. كما يمكنك استخدام أداة 'مستشار غُصن' واختيار خيار 'مبتدئ' لاقتراح أنسب النباتات الصبورة."
+        },
+        {
+            q: "كم مرة يجب عليّ ري النباتات الداخلية؟",
+            a: "تختلف من نبات لآخر، ولكن القاعدة الذهبية لغالبية النباتات الداخلية هي فحص التربة العلوية بأصبعك؛ إذا كانت جافة بعمق 2-3 سم فقد حان وقت الري. معظم النباتات تحتاج للري مرة كل 7 إلى 10 أيام."
+        },
+        {
+            q: "هل تحتاج النباتات الداخلية إلى إضاءة شمس مباشرة؟",
+            a: "معظم النباتات المنزلية الداخلية تفضل الإضاءة الساطعة غير المباشرة (مثل ضوء النافذة القريب بدون شمس حارقة) لكي لا تحترق أوراقها."
+        }
+    ];
+
+    let itemsHtml = "";
+    for (let i = 0; i < faqs.length; i++) {
+        itemsHtml += '<div class="bg-white rounded-2xl border border-brand-100 shadow-sm overflow-hidden mb-4">' +
+            '<button onclick="toggleFAQ(' + i + ')" class="w-full p-5 text-right font-bold text-sm text-brand-900 flex justify-between items-center hover:bg-brand-50/50 transition-colors cursor-pointer">' +
+                '<span>' + faqs[i].q + '</span>' +
+                '<span id="faq-arrow-' + i + '" class="text-brand-500 font-bold text-lg leading-none">▼</span>' +
+            '</button>' +
+            '<div id="faq-ans-' + i + '" style="display: none;" class="p-5 pt-0 text-xs text-gray-600 leading-relaxed border-t border-gray-100 bg-brand-50/30">' +
+                faqs[i].a +
+            '</div>' +
+        '</div>';
+    }
+
+    return '<div class="max-w-3xl mx-auto px-4 py-12 space-y-8">' +
+        '<div class="text-center space-y-2">' +
+            '<h1 class="text-3xl font-black text-brand-900">الأسئلة الشائعة ❓</h1>' +
+            '<p class="text-xs text-gray-500">إجابات شاملة لأكثر الاستفسارات والمخاوف شيوعاً حول العناية بالنباتات والتوصيل</p>' +
+        '</div>' +
+        '<div class="space-y-4">' + itemsHtml + '</div>' +
+        '<div class="text-center pt-6">' +
+            '<p class="text-xs text-gray-500 mb-3">لم تجد إجابة لسؤالك؟</p>' +
+'<a href="https://wa.me/966580672909" target="_blank" class="inline-block bg-brand-500 text-white font-bold text-xs px-6 py-3 rounded-xl hover:bg-brand-600 transition-colors">' +
+    'تواصل مع طبيب غُصن' +
+'</a>' +
+        '</div>' +
+    '</div>';
+}
+
+// دالة فتح وإغلاق الإجابات عند النقر
+function toggleFAQ(index) {
+    const ans = document.getElementById('faq-ans-' + index);
+    const arrow = document.getElementById('faq-arrow-' + index);
+    
+    if (ans) {
+        if (ans.style.display === 'none' || ans.style.display === '') {
+            ans.style.display = 'block';
+            if (arrow) arrow.innerText = '▲';
+        } else {
+            ans.style.display = 'none';
+            if (arrow) arrow.innerText = '▼';
+        }
+    }
+}
+function togglePaymentForm(type) {
+    const cardForm = document.getElementById('card-form');
+    const applePayForm = document.getElementById('applepay-form');
+    
+    if (type === 'card') {
+        if (cardForm) cardForm.style.display = 'block';
+        if (applePayForm) applePayForm.style.display = 'none';
+    } else if (type === 'applepay') {
+        if (cardForm) cardForm.style.display = 'none';
+        if (applePayForm) applePayForm.style.display = 'block';
+    }
+}
+function confirmOrderAction() {
+    // إنشاء رقم طلب عشوائي
+    state.lastOrder = { id: 'GHS-' + Math.floor(10000 + Math.random() * 90000) };
+    // تفريغ السلة
+    state.cart = [];
+    // الانتقال لصفحة التتبع
+    navigateTo('tracking');
+}
+// حالة المستشار الذكي
+let wizardState = { light: null, care: null, pet: null };
+
+function selectWizardOption(key, value) {
+    wizardState[key] = value;
+    
+    // إذا اكتملت الأسئلة الثلاثة، يتم حاسبة النبتة المقترحة
+    if (wizardState.light && wizardState.care && wizardState.pet) {
+        let resultId = 'pothos'; // الافتراضي
+        if (wizardState.light === 'low' || wizardState.care === 'easy') {
+            resultId = wizardState.pet === 'yes' ? 'lucky-bamboo' : 'snake-plant';
+        } else if (wizardState.light === 'bright') {
+            resultId = 'ficus-lyrata';
+        } else if (wizardState.light === 'medium') {
+            resultId = 'monstera';
+        }
+        wizardState.result = products.find(p => p.id === resultId) || products[0];
+    }
+    render();
+}
+
+function resetWizard() {
+    wizardState = { light: null, care: null, pet: null, result: null };
+    render();
+}
+
+function renderWizard() {
+    // إذا اكتملت الإجابات، اعرض النتيجة
+    if (wizardState.result) {
+        const p = wizardState.result;
+        return `
+            <div class="max-w-3xl mx-auto px-4 py-12 space-y-8 fade-in">
+                <div class="text-center space-y-2">
+                    <span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full">✨ النبتة المثالية لك</span>
+                    <h1 class="text-3xl font-black text-brand-900">بناءً على إجاباتك، نرشح لك:</h1>
+                </div>
+
+                <div class="bg-white p-6 sm:p-8 rounded-3xl border border-brand-200 shadow-xl flex flex-col md:flex-row gap-8 items-center">
+                    <img src="${p.image}" class="w-full md:w-64 h-64 object-cover rounded-2xl shadow-md">
+                    <div class="space-y-4 flex-grow text-right">
+                        <div>
+                            <span class="text-xs font-bold text-brand-500">${p.scientificName}</span>
+                            <h2 class="text-2xl font-black text-brand-900">${p.name}</h2>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed">${p.description}</p>
+                        <div class="bg-brand-50 p-3 rounded-xl space-y-1 text-xs">
+                            <div class="flex items-center gap-2 text-brand-800 font-bold">☀️ الإضاءة: <span class="font-normal text-gray-600">${p.light}</span></div>
+                            <div class="flex items-center gap-2 text-brand-800 font-bold">💧 الري: <span class="font-normal text-gray-600">${p.water}</span></div>
+                        </div>
+                        <div class="flex items-center gap-4 pt-2">
+                            <span class="text-xl font-black text-brand-900">${p.price} ر.س</span>
+                            <button onclick="addToCart('${p.id}')" class="bg-brand-500 hover:bg-brand-600 text-white font-bold px-6 py-2.5 rounded-xl text-xs transition-all shadow-md flex items-center gap-2">
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i> أضف للسلة
+                            </button>
+                            <button onclick="resetWizard()" class="text-xs text-gray-400 hover:text-gray-600 underline">إعادة الاختبار</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // عرض الأسئلة الثلاثة
+    return `
+        <div class="max-w-3xl mx-auto px-4 py-12 space-y-8 fade-in">
+            <div class="text-center space-y-3">
+                <span class="px-3 py-1 bg-brand-100 text-brand-700 text-xs font-bold rounded-full inline-block">🌱 مستشار غُصن الذكي</span>
+                <h1 class="text-3xl font-black text-brand-900">اعثر على النبات المثالي لمساحتك</h1>
+                <p class="text-xs text-gray-500 max-w-md mx-auto">أجب عن 3 أسئلة بسيطة لنقترح عليك النبتة الأكثر ملاءمة لبيئتك.</p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- السؤال الأول -->
+                <div class="bg-white p-6 rounded-2xl border border-brand-100 shadow-sm space-y-4">
+                    <h3 class="font-bold text-sm text-brand-800 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-brand-500 text-white text-xs flex items-center justify-center font-bold">1</span>
+                        كيف هي الإضاءة في المكان المخصص للنبات؟
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button onclick="selectWizardOption('light', 'bright')" class="p-3.5 rounded-xl border ${wizardState.light === 'bright' ? 'border-brand-500 bg-brand-50 font-bold' : 'border-gray-200'} text-right hover:border-brand-500 transition-all text-xs">
+                            ☀️ إضاءة قوية / شمس
+                        </button>
+                        <button onclick="selectWizardOption('light', 'medium')" class="p-3.5 rounded-xl border ${wizardState.light === 'medium' ? 'border-brand-500 bg-brand-50 font-bold' : 'border-gray-200'} text-right hover:border-brand-500 transition-all text-xs">
+                            ⛅ إضاءة متوسطة غير مباشرة
+                        </button>
+                        <button onclick="selectWizardOption('light', 'low')" class="p-3.5 rounded-xl border ${wizardState.light === 'low' ? 'border-brand-500 bg-brand-50 font-bold' : 'border-gray-200'} text-right hover:border-brand-500 transition-all text-xs">
+                            💡 إضاءة منخفضة / غرف داخلية
+                        </button>
+                    </div>
+                </div>
+
+                <!-- السؤال الثاني -->
+                <div class="bg-white p-6 rounded-2xl border border-brand-100 shadow-sm space-y-4">
+                    <h3 class="font-bold text-sm text-brand-800 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-brand-500 text-white text-xs flex items-center justify-center font-bold">2</span>
+                        ما هو مستوى خبرتك أو وقتك المتاح للعناية؟
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="selectWizardOption('care', 'easy')" class="p-3.5 rounded-xl border ${wizardState.care === 'easy' ? 'border-brand-500 bg-brand-50 font-bold' : 'border-gray-200'} text-right hover:border-brand-500 transition-all text-xs">
+                            🌿 مبتدئ / أريد نباتاً لا يتطلب رياً كثيراً
+                        </button>
+                        <button onclick="selectWizardOption('care', 'pro')" class="p-3.5 rounded-xl border ${wizardState.care === 'pro' ? 'border-brand-500 bg-brand-50 font-bold' : 'border-gray-200'} text-right hover:border-brand-500 transition-all text-xs">
+                            🪴 لدي وقت وخبرة مستعد للعناية به
+                        </button>
+                    </div>
+                </div>
+
+                <!-- السؤال الثالث -->
+                <div class="bg-white p-6 rounded-2xl border border-brand-100 shadow-sm space-y-4">
+                    <h3 class="font-bold text-sm text-brand-800 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-brand-500 text-white text-xs flex items-center justify-center font-bold">3</span>
+                        هل لديك حيوانات أليفة في المنزل؟
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="selectWizardOption('pet', 'yes')" class="p-3.5 rounded-xl border ${wizardState.pet === 'yes' ? 'border-brand-500 bg-brand-50 font-bold' : 'border-gray-200'} text-right hover:border-brand-500 transition-all text-xs">
+                            🐾 نعم (أحتاج نباتاً آمن على الحيوانات)
+                        </button>
+                        <button onclick="selectWizardOption('pet', 'no')" class="p-3.5 rounded-xl border ${wizardState.pet === 'no' ? 'border-brand-500 bg-brand-50 font-bold' : 'border-gray-200'} text-right hover:border-brand-500 transition-all text-xs">
+                            🏠 لا يوجد حيوانات أليفة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+    </script>
+</body>
+</html>
